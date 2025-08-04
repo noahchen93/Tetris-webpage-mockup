@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>肉鸽俄罗斯方块 -每一次下落，都是新的冒险！</title>
+    <meta name="description" content="一款结合了经典方块消除与随机肉鸽元素的全新游戏体验。">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧱</text></svg>">
+
+    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <script defer data-domain="rogueliketris.com" src="https://plausible.io/js/script.js"></script>
+
+    <!-- Google Analytics 4 -->
+    <!-- Reminder: Replace G-XXXXXXXXXX with your own Google Analytics Measurement ID -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-XXXXXXXXXX');
+    </script>
+</head>
+<body class="bg-slate-900 text-slate-300 font-sans antialiased overflow-x-hidden">
+
+    <div id="root">
+        <!-- Hero Section -->
+        <header id="hero" class="relative h-screen flex flex-col items-center justify-center text-center overflow-hidden p-4">
+            <div class="absolute inset-0 bg-grid-pattern opacity-20"></div>
+            <div class="absolute inset-0 bg-gradient-to-b from-slate-900 via-slate-900/80 to-slate-900"></div>
+            
+            <div class="relative z-10 flex flex-col items-center">
+                <div class="mb-4 text-5xl md:text-7xl font-bold tracking-tighter logo-text-glow">
+                    <span class="text-cyan-400">Rogue</span><span class="text-fuchsia-500">Tris</span>
+                </div>
+                <h1 class="text-3xl md:text-5xl font-bold text-slate-100 tracking-tight max-w-3xl mb-6">每一次下落，都是新的冒险！</h1>
+                <p class="max-w-xl text-slate-400 mb-10">经典方块消除与无限随机可能性的终极融合。</p>
+                <a href="#game-section" class="play-button group relative inline-flex items-center justify-center px-8 py-4 text-lg font-bold text-white transition-all duration-200 bg-slate-800 border-2 border-cyan-400 rounded-xl focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-slate-900 focus:ring-cyan-400" role="button">
+                    <span class="absolute -inset-2 rounded-xl bg-gradient-to-r from-fuchsia-600 to-cyan-400 opacity-0 blur-lg transition-opacity duration-300 group-hover:opacity-60 group-active:opacity-80"></span>
+                    <i data-lucide="gamepad-2" class="w-6 h-6 mr-3"></i>
+                    立即开玩
+                </a>
+            </div>
+            <div class="absolute bottom-10 left-1/2 -translate-x-1/2">
+                <i data-lucide="arrow-down" class="w-8 h-8 text-slate-500 animate-bounce"></i>
+            </div>
+        </header>
+
+        <main class="relative z-10">
+            <!-- Game Embed Section -->
+            <section id="game-section" class="py-20 md:py-32 bg-slate-900">
+                <div class="container mx-auto px-4 flex flex-col lg:flex-row items-center justify-center gap-8 md:gap-12">
+                    <!-- Game Canvas -->
+                    <div class="game-container relative aspect-[10/22] h-[80vh] max-h-[700px] bg-slate-950/50 rounded-2xl shadow-lg p-2 md:p-4 border border-slate-700">
+                         <div class="absolute inset-0 bg-grid-pattern opacity-10"></div>
+                         <canvas id="tetris" class="relative z-10 w-full h-full rounded-lg"></canvas>
+                    </div>
+                    <!-- Game Info -->
+                    <div class="w-full lg:w-1/3 text-center lg:text-left">
+                        <h2 class="text-3xl md:text-4xl font-bold mb-4 text-cyan-400 section-title-glow">游戏控制</h2>
+                        <div class="bg-slate-800/50 p-6 rounded-lg border border-slate-700 space-y-4">
+                            <div class="flex items-center">
+                                <i data-lucide="arrow-left-right" class="w-8 h-8 text-fuchsia-400 mr-4"></i>
+                                <div>
+                                    <h3 class="font-bold text-slate-100">移动</h3>
+                                    <p class="text-slate-400">使用左右箭头键移动方块</p>
+                                </div>
+                            </div>
+                             <div class="flex items-center">
+                                <i data-lucide="rotate-cw" class="w-8 h-8 text-fuchsia-400 mr-4"></i>
+                                <div>
+                                    <h3 class="font-bold text-slate-100">旋转</h3>
+                                    <p class="text-slate-400">使用上箭头键旋转方块</p>
+                                </div>
+                            </div>
+                             <div class="flex items-center">
+                                <i data-lucide="arrow-down" class="w-8 h-8 text-fuchsia-400 mr-4"></i>
+                                <div>
+                                    <h3 class="font-bold text-slate-100">软降</h3>
+                                    <p class="text-slate-400">使用下箭头键加速下落</p>
+                                </div>
+                            </div>
+                             <div class="flex items-center">
+                                <i data-lucide="chevrons-down" class="w-8 h-8 text-fuchsia-400 mr-4"></i>
+                                <div>
+                                    <h3 class="font-bold text-slate-100">硬降</h3>
+                                    <p class="text-slate-400">按空格键瞬间放置方块</p>
+                                </div>
+                            </div>
+                        </div>
+                         <div class="mt-8 text-center">
+                            <h3 class="text-2xl font-bold mb-2 text-slate-100">得分</h3>
+                            <p id="score" class="text-5xl font-mono text-cyan-400 section-title-glow">0</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features Section -->
+            <section id="features" class="py-20 md:py-32 bg-slate-900/70 backdrop-blur-sm">
+                <div class="container mx-auto px-4">
+                    <div class="text-center mb-12 md:mb-16">
+                        <h2 class="text-4xl md:text-5xl font-bold text-slate-100">核心特色</h2>
+                        <p class="mt-4 max-w-2xl mx-auto text-lg text-slate-400">不仅仅是消除方块，更是策略与运气的对决。</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                        <!-- Feature Card 1 -->
+                        <div class="feature-card bg-slate-800/50 p-8 rounded-2xl border border-slate-700 text-center transform transition-transform duration-300 hover:-translate-y-2">
+                            <div class="mb-4 inline-block p-4 bg-cyan-500/10 rounded-full border border-cyan-500/30"><i data-lucide="dices" class="w-10 h-10 text-cyan-400"></i></div>
+                            <h3 class="text-xl font-bold mb-2 text-slate-100">随机技能获取</h3>
+                            <p class="text-slate-400">每次消除都有机会获得强大技能，逆转战局。</p>
+                        </div>
+                        <!-- Feature Card 2 -->
+                        <div class="feature-card bg-slate-800/50 p-8 rounded-2xl border border-slate-700 text-center transform transition-transform duration-300 hover:-translate-y-2">
+                             <div class="mb-4 inline-block p-4 bg-fuchsia-500/10 rounded-full border border-fuchsia-500/30"><i data-lucide="trending-up" class="w-10 h-10 text-fuchsia-500"></i></div>
+                            <h3 class="text-xl font-bold mb-2 text-slate-100">永久升级系统</h3>
+                            <p class="text-slate-400">积累经验，解锁永久强化，让你越战越勇。</p>
+                        </div>
+                        <!-- Feature Card 3 -->
+                        <div class="feature-card bg-slate-800/50 p-8 rounded-2xl border border-slate-700 text-center transform transition-transform duration-300 hover:-translate-y-2">
+                             <div class="mb-4 inline-block p-4 bg-cyan-500/10 rounded-full border border-cyan-500/30"><i data-lucide="box-select" class="w-10 h-10 text-cyan-400"></i></div>
+                            <h3 class="text-xl font-bold mb-2 text-slate-100">多样的特殊方块</h3>
+                            <p class="text-slate-400">炸弹、激光、变色龙... 超多特殊方块带来未知惊喜。</p>
+                        </div>
+                        <!-- Feature Card 4 -->
+                        <div class="feature-card bg-slate-800/50 p-8 rounded-2xl border border-slate-700 text-center transform transition-transform duration-300 hover:-translate-y-2">
+                             <div class="mb-4 inline-block p-4 bg-fuchsia-500/10 rounded-full border border-fuchsia-500/30"><i data-lucide="infinity" class="w-10 h-10 text-fuchsia-500"></i></div>
+                            <h3 class="text-xl font-bold mb-2 text-slate-100">无尽的可重玩性</h3>
+                            <p class="text-slate-400">每一次开局都是独一无二的全新挑战。</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Community Section -->
+            <section id="community" class="py-20 md:py-32 bg-slate-900">
+                <div class="container mx-auto px-4 text-center">
+                    <h2 class="text-4xl md:text-5xl font-bold text-slate-100 section-title-glow">加入我们的社区！</h2>
+                    <p class="mt-4 max-w-3xl mx-auto text-lg text-slate-400">在这里，你可以提供宝贵的反馈、报告Bug、分享你的高分纪录，并与其他玩家深入讨论游戏策略。你的声音对我们至关重要！</p>
+                    <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-6">
+                         <a href="https://discord.gg/RoguelikeTetris" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto group relative inline-flex items-center justify-center px-8 py-4 text-lg font-bold text-white transition-all duration-200 bg-slate-800 border-2 border-fuchsia-500 rounded-xl focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-slate-900 focus:ring-fuchsia-500" role="button">
+                            <span class="absolute -inset-2 rounded-xl bg-gradient-to-r from-cyan-500 to-fuchsia-500 opacity-0 blur-lg transition-opacity duration-300 group-hover:opacity-60 group-active:opacity-80"></span>
+                            <i data-lucide="message-square" class="w-6 h-6 mr-3"></i>
+                            加入 Discord
+                        </a>
+                         <a href="https://www.reddit.com/r/RoguelikeTetris/" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto group relative inline-flex items-center justify-center px-8 py-4 text-lg font-bold text-white transition-all duration-200 bg-slate-800 border-2 border-slate-600 rounded-xl hover:border-slate-400 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-slate-900 focus:ring-slate-400" role="button">
+                             <i data-lucide="pen-square" class="w-6 h-6 mr-3"></i>
+                             访问 Reddit
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-slate-950 py-8">
+            <div class="container mx-auto px-4 text-center text-slate-500">
+                <p>&copy; 2025 RogueTris. All rights reserved. Developed by Neo.</p>
+                <a href="#hero" class="mt-4 inline-flex items-center gap-2 hover:text-cyan-400 transition-colors">
+                    返回顶部 <i data-lucide="arrow-up" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </footer>
+    </div>
+    
+    <script type="module" src="main.js"></script>
+</body>
+</html>

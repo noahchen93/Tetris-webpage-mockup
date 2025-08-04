@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&family=Roboto+Mono:wght@700&display=swap');
+
+body {
+    font-family: 'Noto Sans SC', sans-serif;
+}
+
+.font-mono {
+    font-family: 'Roboto Mono', monospace;
+}
+
+.bg-grid-pattern {
+    background-image:
+        linear-gradient(to right, rgb(203 213 225 / 0.1) 1px, transparent 1px),
+        linear-gradient(to bottom, rgb(203 213 225 / 0.1) 1px, transparent 1px);
+    background-size: 2rem 2rem;
+}
+
+.logo-text-glow {
+    text-shadow:
+        0 0 5px rgba(0, 255, 255, 0.3),
+        0 0 10px rgba(0, 255, 255, 0.3),
+        0 0 20px rgba(255, 0, 255, 0.3),
+        0 0 40px rgba(255, 0, 255, 0.3);
+}
+
+.section-title-glow {
+    text-shadow: 0 0 8px currentColor;
+}
+
+.play-button, .community-button {
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
+}
+
+.game-container {
+     box-shadow:
+        0 0 20px rgba(0, 255, 255, 0.15),
+        0 0 40px rgba(217, 70, 239, 0.15),
+        inset 0 0 15px rgba(20, 23, 33, 0.5);
+}
+
+.feature-card {
+    box-shadow: 0 10px 25px -5px rgba(0,0,0,0.2), 0 8px 10px -6px rgba(0,0,0,0.2);
+    will-change: transform;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0f172a; /* slate-900 */
+}
+
+::-webkit-scrollbar-thumb {
+    background: #475569; /* slate-600 */
+    border-radius: 10px;
+    border: 2px solid #0f172a; /* slate-900 */
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #64748b; /* slate-500 */
+}
